@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #050608;
+  --color-brand-panel: #0d1117;
+  --color-brand-accent: #00f2ff;
+  --color-brand-accent-dim: rgba(0, 242, 255, 0.1);
+  --color-brand-text: #e6edf3;
+  --color-brand-muted: #8b949e;
+  --color-brand-border: rgba(48, 54, 61, 0.8);
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer utilities {
+  /* Geometric Balance scrollbar styling */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #050608;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 242, 255, 0.2);
+    border: 1px solid rgba(48, 54, 61, 0.8);
+    border-radius: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 242, 255, 0.5);
+  }
+
+  /* Dot Grid Overlay from Geometric Balance */
+  .grid-bg {
+    background-image: radial-gradient(rgba(0, 242, 255, 0.08) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .grid-bg-dense {
+    background-image: radial-gradient(rgba(0, 242, 255, 0.12) 1px, transparent 1px);
+    background-size: 8px 8px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
